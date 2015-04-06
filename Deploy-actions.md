@@ -31,7 +31,6 @@ Action deploy have next options:
 * --template-files
 Files, who needs process as templates.
 Available variables, passed to template:
-
 - parameters from config;
 - parameters from request;
 - 'versions-path' - versions dir path;
