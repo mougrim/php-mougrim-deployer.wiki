@@ -4,9 +4,9 @@ To see deploy action info you can run `mougrim-deployer.php help deploy <action>
 ## Init
 
 Action `init` have next options:
-* --application-path - destination path;
-* --user - linux user;
-* --group - linux group.
+* `--application-path` - destination path.
+* `--user` - linux user.
+* `--group` - linux group.
 
 This action init project directory:
 * Create application directory (`--application-path` param value).
@@ -49,3 +49,19 @@ Action `deploy` do next steps:
 * Deploy project to version directory.
 * Process template files (`--template-files` params values).
 * Run after deploy scripts (`--after-deploy-script` params values).
+
+## Switch
+
+Action `switch` have next options:
+* `--tag` - git tag.
+* `--application-path` - destination path.
+* `--user` - linux user.
+* `--group` - linux group.
+* `--after-switch-script` - scripts, run after switch to new tag, as template. This param multiple.
+* `--template-parameters` - Custom template parameters, passed to templates - files in 'template-files' and commands names.
+
+Action `switch` do next steps:
+* Create new links in project root directory to files (and directories) in current link, if in new version new files exists.
+* Switch current link to new version.
+* Remove old links in project root directory, if in new version destination files (and directories) not exists.
+* Run after switch scripts (`--after-switch-script` params values).
