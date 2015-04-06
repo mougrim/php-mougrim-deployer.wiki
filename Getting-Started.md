@@ -13,6 +13,6 @@ mougrim-deployer.php deploy \                           # need run in project cl
 	--group=myapplicationgroup \                    # web server group
 ```
 
-**Note**, if you don't add path to `mougrim-deployer.php` to `PATH` environment variable, you need type path manualy, e.g. `vendor/bin/mougrim-deployer.php`.
+**Note**, if you don't add path to `mougrim-deployer.php` to `PATH` environment variable, you need type path manually, e.g. `vendor/bin/mougrim-deployer.php`.
 
 To list all the available commands, run the `mougrim-deployer.php` command.
