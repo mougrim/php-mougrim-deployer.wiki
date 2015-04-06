@@ -32,11 +32,11 @@ Action deploy have next options:
 Files, who needs process as templates.
 Available variables, passed to template:
 
-** parameters from config;
-** parameters from request;
-** 'versions-path' - versions dir path;
-** 'version-path' - new version dir path;
-** 'current-link-path' - current link path.
+- parameters from config;
+- parameters from request;
+- 'versions-path' - versions dir path;
+- 'version-path' - new version dir path;
+- 'current-link-path' - current link path.
 If we have param variable=value, and template 'Text {{ variable }} other text',
 then template converted to 'Text value other text'.
 You can use nested parameters, for example {{ template-parameters.nested-variable }}
