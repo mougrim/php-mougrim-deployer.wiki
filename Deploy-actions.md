@@ -65,3 +65,12 @@ This action switch project to new version:
 * Switch current link to new version.
 * Remove old links in project root directory, if in new version destination files (and directories) not exists.
 * Run after switch scripts (`--after-switch-script` params values). For example you can chose `--after-switch-script='sudo service nginx reload'`
+
+## Index
+
+Action `index` is default action. This action run next actions:
+* `init`;
+* `deploy`;
+* `switch`;
+
+This action have same options with `init`, `deploy` and `switch` actions.
