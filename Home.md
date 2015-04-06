@@ -3,3 +3,5 @@ Welcome to the php-mougrim-deployer wiki!
 [[Installation|Installation]]
 
 [[Getting Started|Getting-Started]]
+
+[[Basic usage|Basic-usage]]
