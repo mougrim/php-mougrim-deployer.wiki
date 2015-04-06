@@ -42,7 +42,7 @@ Template path is also template, for example `version-path=/project/versions/v1.0
 and template path `{{ version-path }}/bin/script.sh` will replaces to `/project/versions/v1.0.0/bin/script.sh`.</div>
 * `--template-parameters` - Custom template parameters, passed to templates - files in 'template-files' and commands names.
 
-Action `deploy` do next steps:
+This action do next steps:
 * Checkout git tag (`--tag` param value).
 * Run before deploy scripts (`--before-deploy-script` params values).
 * Create version folder. For example if you deploy tag `v1.3.2`, and `--application-path=/project`, then deploy action create directory `/project/versions/v1.3.2`. If directory exists, then you need input yes for remove directory, or no for cancel deploy.
@@ -60,8 +60,8 @@ Action `switch` have next options:
 * `--after-switch-script` - scripts, run after switch to new tag, as template. This param multiple.
 * `--template-parameters` - Custom template parameters, passed to templates - files in 'template-files' and commands names.
 
-Action `switch` do next steps:
+This action switch project to new version:
 * Create new links in project root directory to files (and directories) in current link, if in new version new files exists.
 * Switch current link to new version.
 * Remove old links in project root directory, if in new version destination files (and directories) not exists.
-* Run after switch scripts (`--after-switch-script` params values).
+* Run after switch scripts (`--after-switch-script` params values). For example you can chose `--after-switch-script='sudo service nginx reload'`
