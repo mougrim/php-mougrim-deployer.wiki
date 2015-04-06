@@ -5,3 +5,5 @@
 **[[Getting Started|Getting-Started]]**
 
 **[[Basic usage|Basic-usage]]**
+
+**[[Deploy actions|Deploy-actions]]**
