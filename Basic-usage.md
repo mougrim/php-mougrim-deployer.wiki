@@ -1,6 +1,6 @@
 ## Init
 
-For deploy you need be in project dirrectory:
+For deploy you need be in project directory:
 
 ```sh
 cd ~/deploy
@@ -21,7 +21,7 @@ mougrim-deployer.php deploy \
 	--group=myapplicationgroup \                    # web server group
 	--before-deploy-script=bin/before-deploy.php \  # before deploy version files script (optional)
 	--after-deploy-script=bin/after-deploy.php \    # after deploy version files script (optional)
-	--after-switch-script=bin/after-switch.php      # after switch version scrpit (optional)
+	--after-switch-script=bin/after-switch.php      # after switch version script (optional)
 ```
 You can create sh-script (example bin/my-deploy-script.sh), for simplify deploy:
 ```sh
