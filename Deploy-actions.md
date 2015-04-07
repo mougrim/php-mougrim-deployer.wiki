@@ -74,3 +74,7 @@ Action `index` is default action. This action run next actions:
 * `switch`;
 
 This action have same options with `init`, `deploy` and `switch` actions.
+
+## Dev
+
+For deploy files in dev environment you can use `dev` action. This action same with `index`, but force add param `--skip-git` and param `--tag` have default value `dev`.
