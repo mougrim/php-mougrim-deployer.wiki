@@ -1,0 +1,137 @@
+All command and actions can configure with config.
+
+Deployer support next config formats:
+* `yaml` (require pecl extension [yaml](https://pecl.php.net/package/yaml));
+* `php`;
+* `json` (may need to install pecl extension [json](https://pecl.php.net/package/json)).
+
+Config format takes from config file extension.
+Config examples:
+<ul>
+<li>
+<code>yaml:</code>
+<pre lang="yaml"><code>
+deploy:
+  init:
+    application-path: "/project"
+    user: "myapplicationuser"
+    group: "myapplicationgroup"
+  deploy:
+    application-path: "/project"
+    user: "myapplicationuser"
+    group: "myapplicationgroup"
+    before-deploy-script: "composer.phar install"
+    after-deploy-script: "{{ version-path }}/deploy/after-deploy.php"
+    template-files:
+      - "{{ version-path }}/deploy/after-deploy.php"
+      - "{{ version-path }}/deploy/after-switch.php"
+      - "{{ version-path }}/public/index.php"
+    template-parameters:
+      debug: 0
+      env: "prod"
+  switch:
+    application-path: "/project"
+    user: "myapplicationuser"
+    group: "myapplicationgroup"
+    after-switch-script: "{{ version-path }}/deploy/after-switch.php"
+  dev:
+    before-deploy-script: null
+    template-parameters:
+      debug: 1
+      env: "dev"
+</code>
+</pre>
+</li>
+<li>
+<code>php:</code>
+<pre lang="php"><code>
+<?php
+$applicationPath = '/project';
+$user = 'myapplicationuser';
+$group = 'myapplicationgroup';
+return [
+    'deploy' => [
+        'init' => [
+            'application-path' => $applicationPath,
+            'user' => $user,
+            'group' => $group,
+        ],
+        'deploy' => [
+            'application-path' => $applicationPath,
+            'user' => $user,
+            'group' => $group,
+            'before-deploy-script' => 'composer.phar install',
+            'after-deploy-script' => '{{ version-path }}/deploy/after-deploy.php',
+            'template-files' => [
+                '{{ version-path }}/deploy/after-deploy.php',
+                '{{ version-path }}/deploy/after-switch.php',
+                '{{ version-path }}/public/index.php',
+            ],
+            'template-parameters' => [
+                'debug' => 0,
+                'env' => 'prod',
+            ],
+        ],
+        'switch' => [
+            'application-path' => $applicationPath,
+            'user' => $user,
+            'group' => $group,
+            'after-switch-script' => '{{ version-path }}/deploy/after-switch.php',
+        ],
+        'dev' => [
+            'before-deploy-script' => null,
+            'template-parameters' => [
+                'debug' => 1,
+                'env' => 'dev',
+            ],
+        ],
+    ],
+];
+</code>
+</pre>
+</li>
+<li>
+<code>`json`:</code>
+<pre lang="json"><code>
+{
+    "deploy": {
+        "init": {
+            "application-path": "/project",
+            "user": "myapplicationuser",
+            "group": "myapplicationgroup"
+        },
+        "deploy": {
+            "application-path": "/project",
+            "user": "myapplicationuser",
+            "group": "myapplicationgroup",
+            "before-deploy-script": "composer.phar install",
+            "after-deploy-script": "{{ version-path }}/deploy/after-deploy.php",
+            "template-files": [
+                "{{ version-path }}/deploy/after-deploy.php",
+                "{{ version-path }}/deploy/after-switch.php",
+                "{{ version-path }}/public/index.php"
+            ],
+            "template-parameters": {
+                "debug": 0,
+                "env": "prod"
+            }
+        },
+        "switch": {
+            "application-path": "/project",
+            "user": "myapplicationuser",
+            "group": "myapplicationgroup",
+            "after-switch-script": "{{ version-path }}/deploy/after-switch.php"
+        },
+        "dev": {
+            "before-deploy-script": null,
+            "template-parameters": {
+                "debug": 1,
+                "env": "dev"
+            }
+        }
+    }
+}
+</code>
+</pre>
+</li>
+</ul>
