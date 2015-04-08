@@ -11,12 +11,14 @@ Config examples:
 <li>
 <code>yaml:</code>
 <pre lang="yaml"><code>
-deploy:
-  init:
+deploy: # command name
+  init: # action name
+    # action params
     application-path: "/project"
     user: "myapplicationuser"
     group: "myapplicationgroup"
-  deploy:
+  deploy: # action name
+    # action params
     application-path: "/project"
     user: "myapplicationuser"
     group: "myapplicationgroup"
@@ -29,12 +31,14 @@ deploy:
     template-parameters:
       debug: 0
       env: "prod"
-  switch:
+  switch: # action name
+    # action params
     application-path: "/project"
     user: "myapplicationuser"
     group: "myapplicationgroup"
     after-switch-script: "{{ version-path }}/deploy/after-switch.php"
-  dev:
+  dev: # action name
+    # action params
     before-deploy-script: null
     template-parameters:
       debug: 1
@@ -44,19 +48,20 @@ deploy:
 </li>
 <li>
 <code>php:</code>
-<pre lang="php"><code>
-<?php
+<pre lang="php"><code>&lt;?php
 $applicationPath = '/project';
 $user = 'myapplicationuser';
 $group = 'myapplicationgroup';
 return [
-    'deploy' => [
-        'init' => [
+    'deploy' => [ // command name
+        'init' => [ // action name
+            // action params
             'application-path' => $applicationPath,
             'user' => $user,
             'group' => $group,
         ],
-        'deploy' => [
+        'deploy' => [ // action name
+            // action params
             'application-path' => $applicationPath,
             'user' => $user,
             'group' => $group,
@@ -72,13 +77,15 @@ return [
                 'env' => 'prod',
             ],
         ],
-        'switch' => [
+        'switch' => [ // action name
+            // action params
             'application-path' => $applicationPath,
             'user' => $user,
             'group' => $group,
             'after-switch-script' => '{{ version-path }}/deploy/after-switch.php',
         ],
-        'dev' => [
+        'dev' => [ // action name
+            // action params
             'before-deploy-script' => null,
             'template-parameters' => [
                 'debug' => 1,
