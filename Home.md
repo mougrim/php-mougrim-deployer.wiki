@@ -7,3 +7,5 @@ Welcome to the php-mougrim-deployer wiki!
 [[Basic usage|Basic-usage]]
 
 [[Deploy actions|Deploy-actions]]
+
+[[Deploy config|Deploy-config]]
