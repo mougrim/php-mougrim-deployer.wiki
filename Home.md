@@ -1,11 +1,18 @@
-Welcome to the php-mougrim-deployer wiki!
+`php-mougrim-deployer` is tool for seamless deploy you git project.
 
-[[Installation|Installation]]
+## Benefits
 
-[[Getting Started|Getting-Started]]
+`php-mougrim-deployer` gives the following benefits:
 
-[[Basic usage|Basic-usage]]
+* seamless deployment of source code;
+* seamless rolled back to a previous version;
+* deploy config;
+* files templates;
+* deploy in dev environment.
 
-[[Deploy actions|Deploy-actions]]
-
-[[Deploy config|Deploy-config]]
+See documentation:
+- [[Installation|Installation]].
+- [[Getting Started|Getting-Started]].
+- [[Basic usage|Basic-usage]].
+- [[Deploy actions|Deploy-actions]].
+- [[Deploy config|Deploy-config]].
