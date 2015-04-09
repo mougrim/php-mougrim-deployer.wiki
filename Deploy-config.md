@@ -6,6 +6,19 @@ Deployer support next config formats:
 * `json` (may need to install pecl extension [json](https://pecl.php.net/package/json)).
 
 Config format takes from config file extension.
+
+Config may contain params for all commands and actions. If action is multiple, deployer first takes parameters for subactions, then take params for action and replace subactions params. Then deployer takes command params, and replace action params.
+
+For use config add param `--config` to deploy command:
+
+```sh
+mougrim-deployer.php deploy --config=deploy/config.yaml --tag=v1.3.2
+```
+
+In this example deployer take params for action `index` subaction (`init`, `deploy` and `switch`) in deploy/config.php, and take params.
+
+# Examples
+
 Config examples:
 <ul>
 <li>
@@ -98,7 +111,7 @@ return [
 </pre>
 </li>
 <li>
-<code>`json`:</code>
+<code>json:</code>
 <pre lang="json"><code>
 {
     "deploy": {
