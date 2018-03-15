@@ -17,30 +17,39 @@ For this directories owner user \<user\> and owner group \<group\>.
 ## Deploy
 
 Action `deploy` have next options:
-* `--tag` - git tag.
-* `--skip-git` - skip git checkout tag, and other work with git for debug or dev deploy.
-* `--skip-deploy-files` - skip deploy files to version dir for debug or dev deploy.
-* `--application-path` - destination path.
-* `--user` - linux user.
-* `--group` - linux group.
-* `--before-deploy-script` - scripts, run after git checkout tag, not template. This param multiple.
-* `--after-deploy-script` - scripts, run after deploy to new tag, as template. This param multiple.
-* <div>`--template-files` - files, who needs process as templates.  This param multiple.</div>
-<div>Available variables, passed to template:
-<ul class="task-list">
-<li>parameters from config;</li>
-<li>parameters from request;</li>
-<li>'versions-path' - versions dir path;</li>
-<li>'version-path' - new version dir path;</li>
-<li>'current-link-path' - current link path.</li>
-</ul>
+<ul>
+<li><code>--tag</code> - git tag.</li>
+<li><code>--skip-git</code> - skip git checkout tag, and other work with git for debug or dev deploy.</li>
+<li><code>--skip-deploy-files</code> - skip deploy files to version dir for debug or dev deploy.</li>
+<li><code>--application-path</code> - destination path.</li>
+<li><code>--user</code> - linux user.</li>
+<li><code>--group</code> - linux group.</li>
+<li><code>--before-deploy-script</code> - scripts, run after git checkout tag, not template. This param multiple.</li>
+<li><code>--after-deploy-script</code> - scripts, run after deploy to new tag, as template. This param multiple.</li>
+<li>
+<div>
+  <div><code>--template-files</code> - files, who needs process as templates.  This param multiple.</div>
+  <div>
+    Available variables, passed to template:
+    <ul class="task-list">
+      <li>parameters from config;</li>
+      <li>parameters from request;</li>
+      <li><code>versions-path</code> - versions dir path;</li>
+      <li><code>version-path</code> - new version dir path;</li>
+      <li><code>current-link-path</code> - current link path.</li>
+    </ul>
+  </div>
+  <div>
+    If we have param variable=value, and template <code>Text {{ variable }} other text</code>,
+then template converted to <code>Text value other text</code>.
+You can use nested parameters, for example <code>{{ template-parameters.nested-variable }}</code>
+Template path is also template, for example <code>version-path=/project/versions/v1.0.0</code>
+and template path <code>{{ version-path }}/bin/script.sh</code> will replaces to <code>/project/versions/v1.0.0/bin/script.sh</code>.
+  </div>
 </div>
-<div>If we have param variable=value, and template `Text {{ variable }} other text`,
-then template converted to `Text value other text`.
-You can use nested parameters, for example `{{ template-parameters.nested-variable }}`
-Template path is also template, for example `version-path=/project/versions/v1.0.0`
-and template path `{{ version-path }}/bin/script.sh` will replaces to `/project/versions/v1.0.0/bin/script.sh`.</div>
-* `--template-parameters` - Custom template parameters, passed to templates - files in 'template-files' and commands names.
+</li>
+<li><code>--template-parameters</code> - Custom template parameters, passed to templates - files in 'template-files' and commands names.</li>
+</ul>
 
 This action do next steps:
 * Checkout git tag (`--tag` param value).
