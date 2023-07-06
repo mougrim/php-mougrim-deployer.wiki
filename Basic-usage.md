@@ -27,7 +27,7 @@ You can create sh-script (example bin/my-deploy-script.sh), for simplify deploy:
 ```sh
 #!/bin/sh
 mougrim-deployer.php deploy \
-	--tag=$1 \
+	--tag="$1" \
 	--application-path=/path/to/folder/to/deploy \
 	--user=myapplicationuser \
 	--group=myapplicationgroup \
