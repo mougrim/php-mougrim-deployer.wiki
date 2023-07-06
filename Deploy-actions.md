@@ -28,7 +28,7 @@ Action `deploy` have next options:
 <li><code>--after-deploy-script</code> - scripts, run after deploy to new tag, as template. This param multiple.</li>
 <li>
 <div>
-  <div><code>--template-files</code> - files, who needs process as templates.  This param multiple.</div>
+  <div><code>--template-files</code> - files, which needs process as templates.  This param multiple.</div>
   <div>
     Available variables, passed to template:
     <ul class="task-list">
